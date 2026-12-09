@@ -9,8 +9,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3.2-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Demo_App-FF4B4B?logo=streamlit&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
-
-> `TODO:` Xác nhận và bổ sung file `LICENSE` chính thức cho repository (hiện chưa có file `LICENSE` trong repo).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
@@ -137,18 +136,18 @@ flowchart TD
 | Nhóm | Công nghệ | Phiên bản / Ghi chú | Trạng thái trong `requirements.txt` |
 |---|---|---|---|
 | **Ngôn ngữ** | Python | `3.10+` (dùng type union `float \| int` và dict merge `\|`) | N/A |
-| **Thu thập dữ liệu** | Selenium | Tự động hóa Chrome, click `Load More` & modal rating | **Thiếu** (cần cài thêm) |
-| | `webdriver-manager` | Tự động tải ChromeDriver theo Chrome đang cài | **Thiếu** (cần cài thêm) |
+| **Thu thập dữ liệu** | Selenium | Tự động hóa Chrome, click `Load More` & modal rating | Có |
+| | `webdriver-manager` | Tự động tải ChromeDriver theo Chrome đang cài | Có |
 | | BeautifulSoup4 (`bs4`) | `4.12.3` — parse HTML DOM | Có |
 | **Xử lý dữ liệu** | Pandas | `2.1.4` — ETL & feature engineering | Có |
 | | NumPy | `1.26.4` — tính toán vector, `log1p`, `sqrt` | Có |
 | **Machine Learning** | scikit-learn | `1.3.2` — `RobustScaler`, `KMeans`, `PCA`, `silhouette_score` | Có |
 | | SciPy / Joblib | `1.11.4` / `1.3.2` (có trong `requirements.txt`, chưa import trực tiếp) | Có |
 | **Cơ sở dữ liệu** | PostgreSQL | Lưu trữ 5 bảng chuẩn hóa (`src/sql/schema.sql`) | N/A |
-| | `psycopg2` / `psycopg2-binary` | Kết nối Python <-> PostgreSQL | **Thiếu** (cần cài thêm) |
-| **Trực quan hóa & Demo** | Streamlit | Giao diện web dự đoán phân khúc chuyến xe | **Thiếu** (cần cài thêm) |
-| | Matplotlib | Vẽ biểu đồ phân phối, Elbow, PCA 2D | **Thiếu** (cần cài thêm) |
-| | Seaborn | Vẽ biểu đồ trong `src/ml/modeling.ipynb` | **Thiếu** (cần cài thêm) |
+| | `psycopg2-binary` | Kết nối Python <-> PostgreSQL | Có |
+| **Trực quan hóa & Demo** | Streamlit | Giao diện web dự đoán phân khúc chuyến xe | Có |
+| | Matplotlib | Vẽ biểu đồ phân phối, Elbow, PCA 2D | Có |
+| | Seaborn | Vẽ biểu đồ trong `src/ml/modeling.ipynb` | Có |
 | | Power BI / Jupyter | `data visualization.pbix` và `EDA.ipynb`, `modeling.ipynb` | N/A |
 
 ---
@@ -159,6 +158,7 @@ flowchart TD
 ds-vexere-analysis/
 ├── .gitattributes
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── data visualization.pbix
 ├── main.py
@@ -185,7 +185,7 @@ ds-vexere-analysis/
 └── src/
     ├── database/
     │   ├── __init__.py
-    │   ├── config.json
+    │   ├── config.example.json
     │   └── db_manager.py
     ├── extract/
     │   ├── crawling.py
@@ -218,11 +218,10 @@ ds-vexere-analysis/
 - **Python**: `3.10+`
 - **Google Chrome**: Cần cài sẵn trên máy (ChromeDriver được `webdriver-manager` tự tải khi chạy).
 - **PostgreSQL**: Đang hoạt động tại local (`localhost:5432`).
-- **Thư viện Python**: Do `requirements.txt` hiện thiếu 6 thư viện runtime, chạy đủ cả 2 lệnh sau trong môi trường ảo:
+- **Thư viện Python**: Cài đặt toàn bộ các thư viện cần thiết trong môi trường ảo:
 
 ```bash
 pip install -r requirements.txt
-pip install selenium webdriver-manager psycopg2-binary streamlit matplotlib seaborn
 ```
 
 ### Khởi tạo PostgreSQL Schema
@@ -241,7 +240,6 @@ python main.py
 - **Lưu ý thực thi**:
   - `main.py` chạy **tuần tự cả 3 bước** (`CRAWL` -> `CLEAN` -> `LOAD`) và **hiện chưa hỗ trợ CLI flags** (như `--skip-crawl` hay `--only-load`). Nếu cần chạy riêng lẻ từng giai đoạn, có thể import trực tiếp trong Python (`crawl_vexere`, `clean_vexere`, hoặc `insert_trips_from_dataframe`).
   - `src/extract/crawling.py` hardcode `headless=False`, nên khi chạy sẽ mở cửa sổ Chrome có giao diện (cần môi trường có display/GUI).
-  - `main.py` chỉ truyền `DATABASE`, `USER`, `PASSWORD` vào `DatabaseManager`, không truyền `HOST` và `PORT`, nên kết nối DB luôn fallback về mặc định `localhost:5432` dù chỉnh sửa `HOST`/`PORT` trong `config.json`.
   - `TODO:` Xác nhận lại bộ selector của Vexere.com khi chạy crawl trực tiếp (chưa chạy live crawl kiểm chứng lại DOM mới nhất).
 
 ### Chạy Streamlit Demo & Mở Notebooks
@@ -261,7 +259,7 @@ jupyter notebook notebooks/EDA.ipynb src/ml/modeling.ipynb
 ## 8. Cấu hình
 
 - **Biến môi trường**: Hiện codebase **chưa sử dụng `.env` hay biến môi trường** (`os.getenv` / `os.environ`).
-- **Cấu hình CSDL (`src/database/config.json`)**:
+- **Cấu hình CSDL (`src/database/config.json`)**: Sao chép [config.example.json](src/database/config.example.json) thành `src/database/config.json` (file này đã được đưa vào `.gitignore` và gỡ khỏi Git tracking) rồi điền thông tin kết nối PostgreSQL cục bộ:
 
 ```json
 {
@@ -275,7 +273,7 @@ jupyter notebook notebooks/EDA.ipynb src/ml/modeling.ipynb
 }
 ```
 
-> ⚠️ **Lưu ý bảo mật**: Không commit thông tin mật khẩu thật lên repository công khai; cân nhắc tách `config.json` khỏi Git tracking và bổ sung `.gitignore`.
+> ⚠️ **Lưu ý bảo mật**: Không commit thông tin mật khẩu thật lên repository công khai; giữ `src/database/config.json` ở cục bộ (đã gitignored) và chỉ theo dõi file mẫu [config.example.json](src/database/config.example.json).
 
 - **Cấu hình tuyến đường (`routes.json`)**: Khai báo danh sách object `{ "from_city": "...", "to_cities": [...] }` gồm 3 hub × 8 điểm đến = 24 tuyến.
 - **Tham số chính trong mã nguồn**:
@@ -316,7 +314,7 @@ jupyter notebook notebooks/EDA.ipynb src/ml/modeling.ipynb
 | Missing values & trùng dòng hoàn toàn | **0** missing · **0** duplicate rows | Sau bước clean |
 
 ### Thống kê EDA (`notebooks/EDA.ipynb` trên 28,656 dòng)
-- **`price_original`**: mean **332,553 VNĐ**, std **158,361 VNĐ**, min **0**, max **1,200,000 VNĐ**; outliers IQR **1,405 dòng (4.90%)** ở ngưỡng trên 682,500 VNĐ. *(Lưu ý: còn **365 dòng (1.27%)** có `price_original == 0` lọt qua `filter_logic()` do dùng toán tử `|`, và được lọc bổ sung ở bước ML).*
+- **`price_original`**: mean **332,553 VNĐ**, std **158,361 VNĐ**, min **0**, max **1,200,000 VNĐ**; outliers IQR **1,405 dòng (4.90%)** ở ngưỡng trên 682,500 VNĐ. *(Lưu ý: `cleaning.py` hiện đã sửa `filter_logic()` sang dùng toán tử `&` để chặn các dòng có `price_original == 0`; riêng bộ snapshot 12 ngày trong `data/processed/` được tạo trước khi sửa nên còn **365 dòng (1.27%)** có `price_original == 0` và đã được lọc bổ sung ở bước ML).*
 - **`price_discounted`**: mean **308,612 VNĐ**, std **148,014 VNĐ**.
 - **`rating_overall`**: mean **4.43 / 5.0** (min 0.00, max 5.00), outliers IQR **1,289 dòng (4.50%)**.
 - **`number_of_seat`**: mean **22 ghế** (min 4, max 242).
@@ -343,11 +341,11 @@ jupyter notebook notebooks/EDA.ipynb src/ml/modeling.ipynb
 
 ## 11. Hướng phát triển tiếp theo
 
-1. **Chuẩn hóa môi trường & bảo mật**: Bổ sung 6 package còn thiếu vào `requirements.txt`, tách thông tin kết nối DB sang `.env` + `.env.example`, gỡ `src/database/config.json` và các file `.pyc` khỏi Git index, và truyền đủ `HOST`/`PORT` vào `DatabaseManager` trong `main.py`.
-2. **Sửa lỗi dữ liệu & tăng độ bền ETL**: Sửa điều kiện `filter_logic()` trong `cleaning.py` (`|` -> `&`) để chặn 365 dòng giá vé `0`, kiểm tra `NaN` trước các phép `.str` trong `cleaner`, bọc `driver.quit()` trong `try...finally`, và xử lý an toàn trường hợp chuyến xe chưa có rating trong `trip_parser.py`.
+1. **Chuẩn hóa môi trường & bảo mật**: Chuyển hẳn cấu hình kết nối DB sang biến môi trường `.env` + `.env.example` (thay cho file `config.json` cục bộ) và khóa phiên bản cụ thể cho 6 package vừa bổ sung trong `requirements.txt`.
+2. **Tăng độ bền ETL**: Kiểm tra `NaN` trước các phép `.str` trong `cleaner`, bọc `driver.quit()` trong `try...finally`, và xử lý an toàn trường hợp chuyến xe chưa có rating trong `trip_parser.py`.
 3. **Đảm bảo Idempotency & tối ưu Database**: Thêm natural unique constraint + `ON CONFLICT` cho bảng `trips`, lưu tường minh `crawl_date` từ metadata, thay `df.iterrows()` bằng batch insert (`execute_values`), và bổ sung index trên `(route_id, departure_date)`.
 4. **Cải tiến Crawler & CLI**: Bổ sung `argparse` cho `main.py` (`--stage`, `--headless`, `--daysoff`), thêm cơ chế retry/backoff khi request thất bại, và tối ưu tái sử dụng browser session hoặc chuyển sang Playwright/API nếu khả dụng.
-5. **Productionize ML & Kiểm thử**: Lưu artifact `(RobustScaler, KMeans, centroid_label_map)` bằng `joblib`, áp dụng `@st.cache_resource` và kết nối `demo/app.py` với PostgreSQL; bổ sung `LICENSE`, unit tests (`pytest` dựa trên `data/site/vexere_trips_raw_sample.html`) và data quality checks trước khi nạp DB.
+5. **Productionize ML & Kiểm thử**: Lưu artifact `(RobustScaler, KMeans, centroid_label_map)` bằng `joblib`, áp dụng `@st.cache_resource` và kết nối `demo/app.py` với PostgreSQL; bổ sung unit tests (`pytest` dựa trên `data/site/vexere_trips_raw_sample.html`) và data quality checks trước khi nạp DB.
 
 ---
 

@@ -1,9 +1,9 @@
 {
   "DB_CONNECTION": {
-    "USER": "postgres",
+    "USER": "<USER>",
     "HOST": "localhost",
     "DATABASE": "vexere_db",
-    "PASSWORD": "2785",
+    "PASSWORD": "<PASSWORD>",
     "PORT": 5432
   }
 }
