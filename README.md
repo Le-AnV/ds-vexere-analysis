@@ -353,4 +353,4 @@ jupyter notebook notebooks/EDA.ipynb src/ml/modeling.ipynb
 
 - Báo cáo học thuật: [Report - Nhóm 9.pdf](docs/Report%20-%20%E1%BB%A8ng%20d%E1%BB%A5ng%20h%E1%BB%8Dc%20m%C3%A1y%20trong%20ph%C3%A2n%20c%E1%BB%A5m%20c%C3%A1c%20chuy%E1%BA%BFn%20xe%20kh%C3%A1ch%20theo%20m%E1%BB%A9c%20gi%C3%A1%20v%C3%A0%20m%E1%BB%A9c%20%C4%91%E1%BB%99%20h%C3%A0i%20l%C3%B2ng%20-%20Nh%C3%B3m%209.pdf)
 - Slide thuyết trình: [Slide - Nhóm 9.pdf](docs/Slide%20-%20%E1%BB%A8ng%20d%E1%BB%A5ng%20h%E1%BB%8Dc%20m%C3%A1y%20trong%20ph%C3%A2n%20c%E1%BB%A5m%20c%C3%A1c%20chuy%E1%BA%BFn%20xe%20kh%C3%A1ch%20theo%20m%E1%BB%A9c%20gi%C3%A1%20v%C3%A0%20m%E1%BB%A9c%20%C4%91%E1%BB%99%20h%C3%A0i%20l%C3%B2ng%20-%20Nh%C3%B3m%209.pdf)
-- **Tác giả**: An Le — [GitHub @Le-AnV](https://github.com/Le-AnV) · [LinkedIn](https://www.linkedin.com/in/van-an-le-87b267371/)
+- **Tác giả**: An Le — [GitHub @Le-AnV](https://github.com/Le-AnV) · [LinkedIn](https://www.linkedin.com/in/an-le-van-87b267371/)
