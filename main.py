@@ -58,6 +58,8 @@ with DatabaseManager(
     database=db_config["DATABASE"],
     user=db_config["USER"],
     password=db_config["PASSWORD"],
+    host=db_config["HOST"],
+    port=db_config["PORT"],
 ) as db:
     insert_trips_from_dataframe(db, df)
 

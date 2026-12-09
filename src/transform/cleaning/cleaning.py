@@ -33,7 +33,7 @@ def filter_logic(df: pd.DataFrame) -> pd.DataFrame:
     """Lọc dữ liệu theo quy tắc hợp lý."""
     before = len(df)
 
-    df = df[(df["reviewer_count"] > 0) | (df["price_original"] > 0)]
+    df = df[(df["reviewer_count"] > 0) & (df["price_original"] > 0)]
     df = df[df["price_original"] >= df["price_discounted"]]
     df = df[df["duration_minutes"] > 0]
     df = df[df["number_of_seat"] >= 1]
